@@ -27,9 +27,10 @@ public class TrackServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        ApplicationContext ctx = new ClassPathXmlApplicationContext("appContext.xml");
-        this.trackService = (TrackService) ctx.getBean("trackService");
-        this.artistService = (ArtistService) ctx.getBean("artistService");
+    ApplicationContext ctx = new ClassPathXmlApplicationContext("appContext-annotations.xml");
+    this.trackService = (TrackService) ctx.getBean("trackService");
+    this.artistService = (ArtistService) ctx.getBean("artistService");
+
     }
 
     @Override

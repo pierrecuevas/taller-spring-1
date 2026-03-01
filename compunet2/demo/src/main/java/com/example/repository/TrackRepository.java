@@ -1,10 +1,12 @@
 package com.example.repository;
 
 import com.example.model.Track;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
+@Repository
 public class TrackRepository {
 
     private final Map<Integer, Track> data = new LinkedHashMap<>();

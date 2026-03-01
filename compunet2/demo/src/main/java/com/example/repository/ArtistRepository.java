@@ -1,10 +1,12 @@
 package com.example.repository;
 
 import com.example.model.Artist;
+import org.springframework.stereotype.Repository;
 
 import java.util.*;
 import java.util.concurrent.atomic.AtomicInteger;
 
+@Repository
 public class ArtistRepository {
 
     private final Map<Integer, Artist> data = new LinkedHashMap<>();

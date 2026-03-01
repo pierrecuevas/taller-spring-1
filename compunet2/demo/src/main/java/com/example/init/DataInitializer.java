@@ -5,20 +5,26 @@ import com.example.model.Track;
 import com.example.repository.ArtistRepository;
 import com.example.repository.TrackRepository;
 
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.stereotype.Component;
 import java.util.ArrayList;
 import java.util.List;
+import jakarta.annotation.PostConstruct;
 
+@Component
 public class DataInitializer {
 
     private final ArtistRepository artistRepository;
     private final TrackRepository trackRepository;
 
+    @Autowired
     public DataInitializer(ArtistRepository artistRepository,
                            TrackRepository trackRepository) {
         this.artistRepository = artistRepository;
         this.trackRepository = trackRepository;
     }
 
+    @PostConstruct
     public void seedOnce() {
 
         if (trackRepository.count() > 0 || artistRepository.count() > 0) {

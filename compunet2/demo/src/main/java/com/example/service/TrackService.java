@@ -3,13 +3,17 @@ package com.example.service;
 import com.example.model.Artist;
 import com.example.model.Track;
 import com.example.repository.TrackRepository;
+import org.springframework.stereotype.Service;
+import org.springframework.beans.factory.annotation.Autowired;
 
 import java.util.List;
 
+@Service
 public class TrackService {
 
     private final TrackRepository trackRepo;
 
+    @Autowired
     public TrackService(TrackRepository trackRepo) {
         this.trackRepo = trackRepo;
     }

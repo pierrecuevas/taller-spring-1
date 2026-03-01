@@ -23,7 +23,7 @@ public class ArtistServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        ApplicationContext ctx = new ClassPathXmlApplicationContext("appContext.xml");
+        ApplicationContext ctx = new ClassPathXmlApplicationContext("appContext-annotations.xml");
         this.artistService = (ArtistService) ctx.getBean("artistService");
     }
 
