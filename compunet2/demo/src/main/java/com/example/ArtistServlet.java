@@ -5,6 +5,7 @@ import com.example.model.Track;
 import com.example.service.ArtistService;
 
 import org.springframework.context.ApplicationContext;
+import org.springframework.context.annotation.AnnotationConfigApplicationContext;
 import org.springframework.context.support.ClassPathXmlApplicationContext;
 
 import jakarta.servlet.ServletException;
@@ -23,7 +24,7 @@ public class ArtistServlet extends HttpServlet {
 
     @Override
     public void init() throws ServletException {
-        ApplicationContext ctx = new ClassPathXmlApplicationContext("appContext.xml");
+        ApplicationContext ctx = new AnnotationConfigApplicationContext(AppConfig.class);
         this.artistService = (ArtistService) ctx.getBean("artistService");
     }
 
